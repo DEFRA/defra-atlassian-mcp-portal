@@ -7,7 +7,7 @@ title: JavaScript Code Review Standards
 
 This page outlines how a review of JavaScript code should be conducted within the Defra AICE team — what to flag, at what severity, and how to phrase it. It does not say what the code itself should look like; for that, see the [AICE JavaScript Style Guide](../../javascript-style-guide/references/javascript-style-guide.md) and the [AICE JavaScript Testing Standards](../../javascript-testing-standards/references/javascript-testing-standards.md).
 
-This guide applies whenever an AI reviewer — GitHub Copilot Reviews, or an agent using the AICE `review-standards` skill — reviews a JavaScript pull request for a Defra AICE project.
+This guide applies whenever an AI reviewer — GitHub Copilot Reviews, or an agent using the AICE `javascript-review-standards` skill — reviews a JavaScript pull request for a Defra AICE project.
 
 ## Table of Contents
 
@@ -34,7 +34,7 @@ Every review comment falls into exactly one tier. State the tier at the start of
 A blocking comment identifies something that must be fixed before merge: a correctness bug, a security issue, a missing or inadequate test for new behaviour, or a violation of the style guide or testing standards that automated tooling does not already catch.
 
 Do this:
-```
+```text
 Blocking: `submitOrder` doesn't handle the API rejecting the order — an
 unhandled rejection here surfaces as a raw 500 to the user. See the "when
 the API rejects" cases in testing-standards §2.2.1 for the shape this
@@ -42,7 +42,7 @@ needs; nothing currently covers it.
 ```
 
 Don't do this:
-```
+```text
 Blocking: this function is a bit long.
 ```
 (Length alone isn't a defined rule anywhere in the style guide — it isn't blocking, and may not be worth a comment at all; see [3 What Not to Flag](#3-what-not-to-flag).)
@@ -52,14 +52,14 @@ Blocking: this function is a bit long.
 A suggestion is a non-blocking improvement — readability, naming, a cleaner approach that doesn't change behaviour. Phrase it as an option, not an instruction, and let the author decide.
 
 Do this:
-```
+```text
 Suggestion: `handleClick` and `handleSubmit` duplicate the same three lines
 of validation — consider extracting a `validateForm` helper if a third
 handler needs it too.
 ```
 
 Don't do this:
-```
+```text
 You should extract this into a helper.
 ```
 (States a demand for something that isn't blocking — reads as Blocking even though it isn't one.)
@@ -69,13 +69,13 @@ You should extract this into a helper.
 A question is genuine uncertainty about intent — something the diff doesn't make clear — not a way to soften an instruction.
 
 Do this:
-```
+```text
 Question: is the 30-second timeout here intentional, or inherited from a
 default? The endpoint it calls typically responds in under a second.
 ```
 
 Don't do this:
-```
+```text
 Question: don't you think this should use async/await instead of .then()?
 ```
 (Not a question — a Suggestion wearing a question mark. State it as one.)
@@ -94,7 +94,7 @@ Silence is a valid outcome. Do not comment on:
 One comment per distinct issue — never bundle three unrelated points into a single thread, and never split one point across three. Cite the file and line the issue actually lives on, and cite the specific guide section when the issue is a violation of an existing rule, rather than asserting it from memory. A blocking comment proposes a concrete fix or asks for one; it does not stop at naming the problem.
 
 Do this:
-```
+```text
 Blocking (src/pages/checkout/controller.js:42): the cart total is formatted
 with `toFixed(2)` before VAT is added — see style-guide §2.4.2 on template
 literals for the intended composition. Add VAT first, then format once at
@@ -102,7 +102,7 @@ the end.
 ```
 
 Don't do this:
-```
+```text
 This whole file needs work.
 ```
 
