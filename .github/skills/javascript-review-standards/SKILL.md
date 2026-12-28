@@ -4,7 +4,8 @@ metadata:
     github-path: plugins/javascript/skills/javascript-review-standards
     github-ref: refs/heads/main
     github-repo: https://github.com/DEFRA/aice-team
-    github-tree-sha: 037cee0c1adf6490d018e9dc0c9abfd288c49d6a
+    github-repo-id: "996803793"
+    github-tree-sha: 4a7cd4ba74345796167f42cd7f6af3249aa1ad54
 name: javascript-review-standards
 ---
 Read the full [AICE JavaScript Code Review Standards](references/javascript-review-standards.md) before reviewing any JavaScript pull request.
